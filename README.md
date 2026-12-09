@@ -1,7 +1,9 @@
 # Pixel Forge
 
-Pixel art studio for Android and the web. The offline Android build and browser editor share the same tools, including the magnified eyedropper and adjustable sound effects.
+A pocket pixel art studio for Android and the web. Draw on 16, 32 or 64 pixel canvases, pick colors with a magnified eyedropper, and export transparent PNGs.
 
-- Static website and APK: dist/
-- Android sources: android/
-- Editor checks: node tests/editor-interaction.cjs
+- Vercel serves the static site and signed Android test APK from `dist/`.
+- Android source and test build script are in `android/`. The app uses bundled assets and does not request internet access.
+- Run `node tests/editor-interaction.cjs` to check drawing, color-picking and sound controls.
+
+For Android updates, keep the same app ID and signing key, increment the manifest version code and rebuild. Never commit a key or credentials.

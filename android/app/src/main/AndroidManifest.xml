@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="it.procz.pixelforge" android:versionCode="3" android:versionName="0.3">
+  <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34"/>
+  <application android:label="Pixel Forge" android:icon="@drawable/pixel_forge" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.NoActionBar">
+    <activity android:name=".ForgeActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+  </application>
+</manifest>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141a18"><title>Pixel Forge — Pixel art studio</title>
+<style>
+:root{color-scheme:dark;--bg:#141a18;--panel:#202824;--edge:#3e4c45;--muted:#b8c5bb;--ink:#f3f5e8;--accent:#cdf57c;--focus:#82e0c3;font:16px system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 0%,#26362c 0,transparent 58%),var(--bg);color:var(--ink)}button,select{font:inherit;color:inherit;background:#29332e;border:1px solid var(--edge);border-radius:8px;min-height:44px;padding:8px 11px;cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:3px}button:hover:not(:disabled){border-color:var(--focus)}button:disabled{opacity:.42;cursor:default}button[aria-pressed=true]{border-color:var(--accent);background:#3c5031;color:#e7ffbd}header,main,footer{width:min(100% - 28px,1020px);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 11px;gap:8px}.brand{display:flex;align-items:center;gap:11px}.logo{width:34px;height:34px;display:grid;place-items:center;background:var(--accent);color:#202b17;box-shadow:4px 4px #547641;border-radius:4px;font-size:23px}.label{font:700 .65rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:var(--accent)}h1{font-size:clamp(1.35rem,5vw,2.1rem);letter-spacing:-.05em;line-height:1;margin:3px 0}.badge{color:var(--muted);padding:4px 8px;border:1px solid var(--edge);border-radius:5px;font:700 .7rem ui-monospace,monospace;white-space:nowrap}main{display:grid;gap:10px;grid-template-areas:'tools' 'art' 'inspector'}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:12px}.toolbar{grid-area:tools;padding:8px;display:flex;flex-wrap:wrap;gap:5px}.toolbar button{font-size:.84rem;flex:1;white-space:nowrap}.art{grid-area:art;padding:10px;min-width:0}.stage{position:relative;width:min(100%,560px);margin:auto;aspect-ratio:1;border:1px solid #56685c;box-shadow:0 6px 22px #0005;background-color:#eee3e5;background-image:conic-gradient(#cec5d0 25%,#eee3e5 0 50%,#cec5d0 0 75%,#eee3e5 0);background-size:20px 20px;overflow:hidden}.stage canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none;cursor:crosshair}.grid{pointer-events:none;position:absolute;inset:0;background-image:linear-gradient(to right,#1615202e 1px,transparent 1px),linear-gradient(to bottom,#1615202e 1px,transparent 1px);background-size:var(--cell) var(--cell)}[hidden]{display:none!important}.artbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:9px;color:var(--muted);font:500 .76rem ui-monospace,monospace}.artbar button{font-size:.75rem;min-height:38px}.inspector{grid-area:inspector;padding:12px;display:grid;align-content:start;gap:12px}.group{display:grid;gap:7px}.group+.group{border-top:1px solid var(--edge);padding-top:12px}.swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.swatch{aspect-ratio:1;min-height:0;padding:0;background:var(--swatch);border:2px solid #202824;border-radius:6px;min-width:0}.swatch[aria-pressed=true]{background:var(--swatch);border-color:#fff;box-shadow:0 0 0 1px #000 inset}.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.row>*{flex:1}.color{display:flex;align-items:center;gap:9px;color:var(--muted);font:.8rem ui-monospace,monospace}.color input{width:46px;height:44px;padding:3px;background:none;border:1px solid var(--edge);border-radius:7px}small{color:var(--muted);font-size:.77rem;line-height:1.4}.export{background:var(--accent);border-color:var(--accent);color:#202b17;font-weight:800}.export:hover:not(:disabled){background:#e0ffab;border-color:#e0ffab}footer{padding:10px 0 20px;color:var(--muted);font-size:.78rem}footer p{margin:0;min-height:1.4em}
+@media(min-width:740px){main{grid-template-columns:minmax(0,1fr) 260px;grid-template-areas:'tools inspector' 'art inspector';align-items:start}.swatches{grid-template-columns:repeat(6,1fr)}.art{padding:14px}.inspector{padding:14px}.toolbar{padding:9px}header{padding-top:24px}}
+
+.picker-lens{position:fixed;z-index:10;pointer-events:none;width:108px;padding:5px;border:1px solid var(--accent);border-radius:11px;background:#1a221c;color:#f3f5e8;box-shadow:0 6px 24px #000b;font:700 10px/1.35 ui-monospace,monospace;text-align:center}
+.picker-lens canvas{display:block;width:96px;height:96px;border-radius:6px;image-rendering:pixelated}
+.picker-lens span{display:block;margin-top:3px}
+.picker-target{position:absolute;z-index:2;pointer-events:none;width:var(--cell);height:var(--cell);outline:1px solid white;box-shadow:0 0 0 2px #172017}
+.sound-settings{border-top:1px solid var(--edge);padding-top:10px}
+.sound-settings summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+.sound-settings summary:before{content:'▸'}.sound-settings[open] summary:before{content:'▾'}
+.sound-row{display:flex;align-items:center;gap:8px;margin:6px 0}.sound-row input{min-width:0;flex:1;accent-color:var(--accent);min-height:44px}
+.sound-row output{min-width:3ch;text-align:right;font:.8rem ui-monospace,monospace}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo" aria-hidden="true">✦</div><div><div class="label">Pixel art studio</div><h1>Pixel Forge</h1></div></div><div class="row"><a id="homeLink" href="./" style="color:var(--muted);font-size:.8rem;white-space:nowrap">Home</a><div class="badge">TEST 0.3</div></div></header>
+<main>
+<section class="toolbar panel" aria-label="Tools">
+<button data-tool="brush" aria-pressed="true" title="Pencil (B)">✎ Pencil</button>
+<button data-tool="erase" aria-pressed="false" title="Eraser (E)">◇ Eraser</button>
+<button data-tool="fill" aria-pressed="false" title="Bucket (F)">▣ Fill</button>
+<button data-tool="sample" aria-pressed="false" title="Eyedropper (I)">⌾ Eyedropper</button>
+</section>
+<section class="art panel" aria-label="Drawing area">
+<div id="stage" class="stage"><canvas id="canvas" width="32" height="32" aria-label="Pixel art canvas. Use the arrow keys to move and Space to paint." tabindex="0"></canvas><div id="grid" class="grid" hidden></div><div id="pickerTarget" class="picker-target" hidden></div></div>
+<div class="artbar"><span id="sizeLabel">32 × 32 px</span><span id="position" aria-hidden="true">x — · y —</span><button id="gridButton" type="button" aria-pressed="false">Grid</button></div>
+</section>
+<aside class="inspector panel" aria-label="Palette and project">
+<div class="group"><div class="label">Palette</div><div id="swatches" class="swatches"></div><label class="color"><input id="customColor" type="color" value="#262135" aria-label="Custom color"><span id="hex">#262135</span></label></div>
+<div class="group"><div class="label">History</div><div class="row"><button id="undo" type="button" title="Undo (Ctrl+Z)">↶ Undo</button><button id="redo" type="button" title="Redo (Ctrl+Shift+Z)">↷ Redo</button></div></div>
+<div class="group"><label class="label" for="dimension">New canvas</label><div class="row"><select id="dimension"><option value="16">16 × 16</option><option value="32" selected>32 × 32</option><option value="64">64 × 64</option></select><button id="fresh" type="button">New</button></div></div>
+<div class="group"><label class="label" for="scale">Export PNG</label><div class="row"><select id="scale"><option value="1">1×</option><option value="4" selected>4×</option><option value="8">8×</option></select><button class="export" id="download" type="button">Save PNG</button></div><small>Transparent PNG. Your latest canvas is saved on this device when local storage is available.</small></div>
+<details class="sound-settings">
+<summary class="label">Sound settings</summary>
+<label for="soundVolume">Volume</label>
+<div class="sound-row"><input id="soundVolume" type="range" min="0" max="100" step="1" value="20"><output id="soundLevel" for="soundVolume">20%</output></div>
+<button id="soundToggle" type="button" aria-pressed="false">Mute sounds</button>
+</details>
+</aside>
+</main>
+<footer><p id="status" role="status">Ready to draw.</p></footer>
+<div id="pickerLens" class="picker-lens" hidden aria-hidden="true"><canvas id="pickerCanvas" width="100" height="100"></canvas><span id="pickerValue">Transparent</span></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const canvas=$('canvas'), ctx=canvas.getContext('2d'), palette=['#262135','#513750','#a44965','#f26875','#ff9b71','#ffd583','#faefd8','#bfe096','#61bf9a','#358a8b','#4a63a2','#83adf0','#b6a0e3','#eee9ff','#878293','#ffffff'];
+const key='pixel-forge.project.v1';
+const lens=$('pickerLens'),lensContext=$('pickerCanvas').getContext('2d'),target=$('pickerTarget');
+let pick=null;
+let volume=20,muted=false,lastPixelSound=-Infinity;
+try {
+  const settings=JSON.parse(localStorage.getItem('pixel-forge.audio.v1'));
+  if(settings && Number.isInteger(settings.volume)&&settings.volume>=0&&settings.volume<=100)volume=settings.volume;
+  if(settings&&settings.muted===true)muted=true;
+} catch {}
+const browserSounds=window.PixelForgeAndroid?null:Object.fromEntries(['click','pick','pixel'].map(k=>{
+  const audio=new Audio('./sounds/'+k+'.wav');audio.preload='auto';return [k,audio];
+}));
+function sound(kind) {
+  if(muted||!volume)return;
+  const now=performance.now();
+  if(kind==='pixel'){if(now-lastPixelSound<40)return;lastPixelSound=now}
+  const level=volume/100*(kind==='pixel'?.52:kind==='pick'?.85:1);
+  if(window.PixelForgeAndroid&&typeof window.PixelForgeAndroid.playSound==='function'){
+    window.PixelForgeAndroid.playSound(kind,level);return;
+  }
+  const audio=browserSounds?.[kind];
+  if(audio)try{audio.volume=level;audio.currentTime=0;audio.play().catch(()=>{});}catch{}
+}
+function syncSound(saveChange){
+  $('soundVolume').value=volume;$('soundLevel').textContent=volume+'%';
+  $('soundToggle').textContent=muted?'Unmute sounds':'Mute sounds';
+  $('soundToggle').setAttribute('aria-pressed',String(muted));
+  if(saveChange)try{localStorage.setItem('pixel-forge.audio.v1',JSON.stringify({volume,muted}));}catch{}
+}
+$('soundVolume').addEventListener('input',e=>{volume=Number(e.target.value);syncSound(true)});
+$('soundVolume').addEventListener('change',()=>sound('click'));
+$('soundToggle').addEventListener('click',()=>{muted=!muted;syncSound(true);if(!muted)sound('click')});
+document.addEventListener('click',e=>{if(e.target.closest('button:not(#soundToggle),summary'))sound('click')});
+syncSound(false);
+let size=32,pixels=Array(size*size).fill(null),color=palette[0],tool='brush',history=[],future=[],stroke=null,keyboard=[0,0],keyboardVisible=false,saveOK=true;
+const validColor=v=>typeof v==='string' && /^#[a-f0-9]{6}$/i.test(v);
+try{
+  const saved=JSON.parse(localStorage.getItem(key));
+  if(saved&&[16,32,64].includes(saved.size)&&Array.isArray(saved.pixels)&&saved.pixels.length===saved.size**2&&saved.pixels.every(v=>v===null||validColor(v))){
+    size=saved.size;pixels=saved.pixels;
+  }
+}catch{saveOK=false}
+function save(){try{localStorage.setItem(key,JSON.stringify({size,pixels}));saveOK=true}catch{saveOK=false}}
+function say(s){$('status').textContent=s}
+function snapshot(){return {size,pixels:pixels.slice()}}
+function restore(s){size=s.size;pixels=s.pixels;keyboard=[0,0];syncSize();render();save();actions()}
+function push(before){history.push(before);if(history.length>48)history.shift();future=[];save();actions()}
+function actions(){$('undo').disabled=!history.length;$('redo').disabled=!future.length}
+function undo(){if(stroke||!history.length)return;future.push(snapshot());restore(history.pop());say('Undone.')}
+function redo(){if(stroke||!future.length)return;history.push(snapshot());restore(future.pop());say('Redone.')}
+function syncSize(){canvas.width=canvas.height=size;$('dimension').value=size;$('sizeLabel').textContent=size+' × '+size+' px';$('stage').style.setProperty('--cell',(100/size)+'%')}
+function paintImage(target){
+  target.clearRect(0,0,size,size);
+  for(let i=0;i<pixels.length;i++)if(pixels[i]){target.fillStyle=pixels[i];target.fillRect(i%size,Math.floor(i/size),1,1)}
+}
+function render(){
+  paintImage(ctx);
+  if(keyboardVisible){const [x,y]=keyboard;ctx.lineWidth=.16;ctx.strokeStyle='#111111';ctx.strokeRect(x+.09,y+.09,.82,.82);ctx.lineWidth=.10;ctx.strokeStyle='#ffffff';ctx.strokeRect(x+.21,y+.21,.58,.58)}
+}
+function selectColor(value){
+  if(!validColor(value))return;
+  color=value.toLowerCase();$('customColor').value=color;$('hex').textContent=color.toUpperCase();
+  document.querySelectorAll('.swatch').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===color)));
+}
+function selectTool(t){if(pick)hidePicker();tool=t;if(t==='sample')say('Hold and drag to preview. Release to pick.');document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tool===t)));canvas.style.cursor=t==='sample'?'copy':'crosshair'}
+function localPoint(e){const r=canvas.getBoundingClientRect();return [Math.floor((e.clientX-r.left)*size/r.width),Math.floor((e.clientY-r.top)*size/r.height)]}
+function inside(x,y){return x>=0&&y>=0&&x<size&&y<size}
+function position(x,y){$('position').textContent=inside(x,y)?'x '+(x+1)+' · y '+(y+1):'x — · y —'}
+function put(x,y,value){if(!inside(x,y))return false;const i=y*size+x;if(pixels[i]===value)return false;pixels[i]=value;return true}
+function line(a,b,value){
+  let [x,y]=a;const [tx,ty]=b,dx=Math.abs(tx-x),dy=-Math.abs(ty-y),sx=x<tx?1:-1,sy=y<ty?1:-1;let err=dx+dy,changed=false;
+  for(;;){changed=put(x,y,value)||changed;if(x===tx&&y===ty)return changed;const e=2*err;if(e>=dy){err+=dy;x+=sx}if(e<=dx){err+=dx;y+=sy}}
+}
+function flood(x,y){
+  const first=y*size+x,target=pixels[first];if(target===color)return false;
+  const stack=[first];pixels[first]=color;
+  function add(i){if(pixels[i]===target){pixels[i]=color;stack.push(i)}}
+  while(stack.length){const i=stack.pop(),c=i%size;if(c>0)add(i-1);if(c<size-1)add(i+1);if(i>=size)add(i-size);if(i<size*(size-1))add(i+size)}
+  return true;
+}
+function apply(p){
+  const [x,y]=p;if(!inside(x,y))return;
+  if(tool==='sample'){choosePixel(p);return}
+  const before=snapshot(),changed=tool==='fill'?flood(x,y):put(x,y,tool==='erase'?null:color);
+  if(changed){push(before);render();sound('pixel')}
+}
+function choosePixel(p){
+  if(!inside(...p))return;
+  const [x,y]=p,value=pixels[y*size+x];
+  if(!value){say('Transparent pixel. No color picked.');return}
+  selectColor(value);selectTool('brush');say('Picked '+value.toUpperCase()+'.');sound('pick');
+}
+function hidePicker(){pick=null;lens.hidden=true;target.hidden=true}
+function previewPixel(e,p){
+  if(!inside(...p)){lens.hidden=true;target.hidden=true;return}
+  const [x,y]=p, cell=20;
+  target.style.left=(x*100/size)+'%';target.style.top=(y*100/size)+'%';target.hidden=false;
+  lens.hidden=false;
+  const viewport=window.visualViewport,left=viewport?.offsetLeft||0,top=viewport?.offsetTop||0;
+  const width=viewport?.width||window.innerWidth,height=viewport?.height||window.innerHeight;
+  const lensWidth=lens.offsetWidth,lensHeight=lens.offsetHeight;
+  const gap=e.pointerType==='touch'?48:24;
+  const preferredY=e.clientY>=top+lensHeight+gap+8?e.clientY-lensHeight-gap:e.clientY+gap;
+  const clamp=(n,min,max)=>Math.max(min,Math.min(n,Math.max(min,max)));
+  lens.style.left=clamp(e.clientX-lensWidth/2,left+8,left+width-lensWidth-8)+'px';
+  lens.style.top=clamp(preferredY,top+8,top+height-lensHeight-8)+'px';
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+    const sx=x+dx,sy=y+dy,px=(dx+2)*cell,py=(dy+2)*cell;
+    const valid=inside(sx,sy);
+    lensContext.fillStyle=valid?((sx+sy)%2?'#aca8b1':'#ded8dc'):'#303932';
+    lensContext.fillRect(px,py,cell,cell);
+    if(valid&&pixels[sy*size+sx]){lensContext.fillStyle=pixels[sy*size+sx];lensContext.fillRect(px,py,cell,cell)}
+    lensContext.strokeStyle='#15211b55';lensContext.lineWidth=1;lensContext.strokeRect(px+.5,py+.5,cell-1,cell-1);
+  }
+  lensContext.lineWidth=4;lensContext.strokeStyle='#14241b';lensContext.strokeRect(40,40,20,20);
+  lensContext.lineWidth=2;lensContext.strokeStyle='#e3ffb5';lensContext.strokeRect(41,41,18,18);
+  $('pickerValue').textContent=pixels[y*size+x]?.toUpperCase()||'Transparent';
+}
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('pointerdown',e=>{
+  if(stroke||pick||e.button!==0||!e.isPrimary)return;const p=localPoint(e);if(!inside(...p))return;
+  e.preventDefault();keyboardVisible=false;position(...p);
+  if(tool==='sample'){pick={id:e.pointerId};canvas.setPointerCapture(e.pointerId);render();previewPixel(e,p);return}
+  if(tool==='fill'){apply(p);render();return}
+  stroke={id:e.pointerId,before:snapshot(),last:p,value:tool==='erase'?null:color,changed:put(...p,tool==='erase'?null:color)};
+  canvas.setPointerCapture(e.pointerId);render();if(stroke.changed)sound('pixel');
+});
+canvas.addEventListener('pointermove',e=>{
+  const p=localPoint(e);position(...p);if(pick?.id===e.pointerId){previewPixel(e,p);return}if(stroke?.id!==e.pointerId)return;
+  const end=p.map(v=>Math.max(0,Math.min(size-1,v)));
+  const changed=line(stroke.last,end,stroke.value);stroke.changed=changed||stroke.changed;stroke.last=end;render();if(changed)sound('pixel');
+});
+function endStroke(e){
+  if(pick?.id===e.pointerId){
+    const p=localPoint(e);hidePicker();
+    if(e.type==='pointerup'){
+      if(inside(...p))choosePixel(p);else say('Color pick canceled.');
+    }
+    return;
+  }
+  if(stroke?.id!==e.pointerId)return;const ended=stroke;stroke=null;if(ended.changed){push(ended.before);if(e.pointerType==='touch'&&e.type==='pointerup')sound('pixel')}
+}
+for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,endStroke);
+canvas.addEventListener('pointerleave',()=>position(-1,-1));
+canvas.addEventListener('blur',()=>{keyboardVisible=false;render()});
+canvas.addEventListener('keydown',e=>{
+  const moves={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+  if(moves[e.key]){e.preventDefault();keyboard=keyboard.map((v,i)=>Math.max(0,Math.min(size-1,v+moves[e.key][i])));keyboardVisible=true;position(...keyboard);render()}
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();keyboardVisible=true;apply(keyboard);render()}
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,select,textarea')||e.altKey||stroke||pick)return;
+  const k=e.key.toLowerCase();
+  if(e.ctrlKey||e.metaKey){if(k==='z'||k==='y'){e.preventDefault();if(k==='y'||e.shiftKey)redo();else undo()}return}
+  const t={b:'brush',e:'erase',f:'fill',i:'sample'}[k];if(t)selectTool(t);
+});
+for(const value of palette){
+  const b=document.createElement('button');b.type='button';b.className='swatch';b.dataset.color=value;b.style.setProperty('--swatch',value);b.setAttribute('aria-label','Color '+value);b.addEventListener('click',()=>selectColor(value));$('swatches').append(b);
+}
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>selectTool(b.dataset.tool)));
+$('customColor').addEventListener('input',e=>selectColor(e.target.value));
+$('undo').addEventListener('click',undo);$('redo').addEventListener('click',redo);
+$('gridButton').addEventListener('click',()=>{const show=$('grid').hidden;$('grid').hidden=!show;$('gridButton').setAttribute('aria-pressed',String(show))});
+$('fresh').addEventListener('click',()=>{
+  if(stroke)return;if(pixels.some(Boolean)&&!confirm('Start a blank canvas? You can undo this while the editor stays open.'))return;
+  const before=snapshot();size=Number($('dimension').value);pixels=Array(size*size).fill(null);keyboard=[0,0];syncSize();render();push(before);say('New canvas: '+size+' × '+size+'.');
+});
+$('download').addEventListener('click',()=>{
+  const scale=Number($('scale').value),native=document.createElement('canvas'),out=document.createElement('canvas');
+  native.width=native.height=size;paintImage(native.getContext('2d'));out.width=out.height=size*scale;const output=out.getContext('2d');output.imageSmoothingEnabled=false;output.drawImage(native,0,0,out.width,out.height);
+  out.toBlob(blob=>{
+    if(!blob){say('Could not create the PNG.');return}
+    if(window.PixelForgeAndroid&&typeof window.PixelForgeAndroid.savePng==='function'){
+      const Reader=new FileReader();Reader.onerror=()=>say('Could not prepare the PNG.');Reader.onload=()=>{
+        window.PixelForgeAndroid.savePng(String(Reader.result).split(',')[1],out.width);
+      };Reader.readAsDataURL(blob);return;
+    }
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pixel-forge-'+out.width+'px.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);say('PNG ready: '+out.width+' × '+out.height+' px.');
+  },'image/png');
+});
+if(window.PixelForgeAndroid)$('homeLink').hidden=true;
+window.pixelForgeExportStatus=s=>say(s);
+syncSize();selectColor(color);actions();render();if(!saveOK)say('Local storage is unavailable. Save a PNG before closing.');
+</script>
+</body>
+</html>

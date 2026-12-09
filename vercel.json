@@ -1,0 +1,13 @@
+{
+  "framework": null,
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/Pixel-Forge-Android-0.3-test.apk",
+      "headers": [
+        {"key":"Content-Type","value":"application/vnd.android.package-archive"},
+        {"key":"Content-Disposition","value":"attachment; filename=Pixel-Forge-Android-0.3-test.apk"}
+      ]
+    }
+  ]
+}

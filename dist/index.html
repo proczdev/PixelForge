@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131b17">
+<meta name="description" content="Pixel Forge is a pocket pixel art studio. Draw sprites offline on Android or open the editor in your browser.">
+<title>Pixel Forge — Pocket Pixel Art Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c9f479' d='M8 2h8v6h6v8h-6v6H8v-6H2V8h6z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#131b17;--panel:#1b2820;--shadow:#0b100d;--rule:#3b4e40;--ink:#f4f4e7;--muted:#bad0bd;--acid:#cef581;--mint:#83daba;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}.wrap{width:min(100% - 44px,1120px);margin:auto}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--acid);outline-offset:5px}.site-header{border-bottom:1px solid var(--rule)}.top{height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:inline-flex;align-items:center;gap:10px;font-weight:840;letter-spacing:-.03em}.brand svg{width:30px;color:var(--acid)}nav{display:flex;gap:20px;align-items:center;font-size:.88rem;color:var(--muted)}nav a{min-height:44px;display:grid;place-items:center}nav a:hover,footer a:hover{color:var(--acid)}.eyebrow{font:700 .72rem/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}.hero{display:grid;align-items:center;grid-template-columns:1.12fr .88fr;gap:clamp(34px,6vw,88px);padding:clamp(50px,9vw,112px) 0}.release{display:inline-flex;align-items:center;gap:8px}.release:before{content:"";width:8px;height:8px;background:var(--mint);box-shadow:0 0 14px #83daba77}h1,h2,h3,p{margin:0}h1{font-size:clamp(3.35rem,8vw,7.2rem);line-height:.89;letter-spacing:-.087em;margin:19px 0 23px;font-weight:860}h1 span{display:block;color:var(--acid)}.summary{max-width:37ch;color:var(--muted);font-size:clamp(1rem,2.1vw,1.27rem);line-height:1.58}.buttons{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 12px}.button{min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 16px;border:1px solid var(--rule);border-radius:8px;font-size:.93rem;font-weight:780;box-shadow:0 4px var(--shadow);background:#26332a}.button:hover{border-color:var(--acid);transform:translateY(-1px)}.button:active{transform:translateY(3px);box-shadow:none}.primary{background:var(--acid);color:#182214;border-color:#defba8}.sub{color:var(--muted);font-size:.82rem}.specimen{margin:0;min-width:0}.case{border:1px solid #53634f;background:linear-gradient(150deg,#2c3a2f,#202b22 80%);padding:12px;border-radius:15px;box-shadow:0 10px 0 #0b100d,0 26px 50px #0005,inset 0 1px #ffffff18}.case-head,.case-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 4px 11px;color:#cad3c4;font:650 .67rem var(--mono);letter-spacing:.075em}.case-head span:last-child{color:var(--acid)}.case-foot{padding:10px 4px 1px}.case-foot code{display:flex;gap:5px}.case-foot i{width:14px;height:12px;border:1px solid #ffffff25;border-radius:2px;background:var(--chip)}.screen{aspect-ratio:1.18;background-color:#17241e;background-image:linear-gradient(90deg,#9bc7a21d 1px,transparent 1px),linear-gradient(#9bc7a21d 1px,transparent 1px);background-size:6.25% 7.375%;border:1px solid #131c15;border-radius:8px;display:grid;place-items:center;box-shadow:inset 0 3px 14px #0008;overflow:hidden}.screen svg{width:68%;height:auto;filter:drop-shadow(0 10px 14px #0006)}figcaption{margin-top:19px;display:flex;justify-content:space-between;gap:10px;color:var(--muted);font:500 .68rem var(--mono);letter-spacing:.06em;text-transform:uppercase}.features{border-top:1px solid var(--rule);padding:48px 0 54px}.features h2,.closing h2{font-size:clamp(2rem,4.7vw,3.8rem);letter-spacing:-.065em;line-height:1.05;margin:8px 0 23px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.feature{padding:22px;border:1px solid var(--rule);background:var(--panel);border-radius:10px}.feature .icon{color:var(--acid);display:block;font:800 1.4rem var(--mono);margin-bottom:13px}.feature h3{font-size:1.1rem;margin-bottom:5px}.feature p{font-size:.91rem;color:var(--muted)}.closing{padding:34px min(4vw,36px);background:#26352a;border:1px solid var(--rule);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:18px}.closing h2{margin-bottom:8px}.closing .buttons{margin:0}.closing p{color:var(--muted)}footer{display:flex;justify-content:space-between;gap:12px;color:var(--muted);padding:27px 0;font-size:.8rem}
+@media(max-width:770px){.hero{grid-template-columns:1fr;padding:44px 0 40px;gap:26px}.specimen{width:min(100%,520px);justify-self:center}.features{padding:35px 0}.feature-grid{grid-template-columns:1fr}.feature{padding:16px;display:grid;grid-template-columns:36px 1fr}.feature .icon{grid-row:span 2;margin:0}.closing{display:block;padding:22px}.closing .buttons{margin-top:16px}}
+@media(max-width:420px){.wrap{width:calc(100% - 30px)}nav{gap:9px;font-size:.78rem}.brand svg{width:24px}.top{height:63px}.buttons{gap:8px}.button{padding-inline:11px;font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button:hover,.button:active{transform:none}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="top wrap">
+<a href="./" class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 2h8v6h6v8h-6v6H8v-6H2V8h6z"/><path fill="#131b17" d="M8 10h3v4H8zm5 0h3v4h-3z"/></svg>Pixel Forge</a>
+<nav aria-label="Main"><a href="#features">Features</a><a href="./editor.html">Open editor ↗</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="main-title">
+<div><div class="eyebrow release">Pocket pixel studio · Beta 0.3</div>
+<h1 id="main-title">Small pixels.<span>Big ideas.</span></h1>
+<p class="summary">Draw game sprites, tiny icons and pixel doodles. Open the Android app offline, or start with a blank canvas right in your browser.</p>
+<div class="buttons"><a class="button primary" href="./Pixel-Forge-Android-0.3-test.apk" download><span aria-hidden="true">↓</span> Download for Android</a><a class="button" href="./editor.html">Try online <span aria-hidden="true">↗</span></a></div>
+<p class="sub">Android APK · Web editor for iPhone, iPad and desktop</p></div>
+<figure class="specimen"><div class="case"><div class="case-head"><span>FORGE / SPRITE BOARD</span><span>16 × 16</span></div>
+<div class="screen"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="A green pixel forest spirit with leaf-like ears and a small amber belly">
+<path fill="#11231c" d="M3 1h2v1h2v1h2V2h2V1h2v5h1v3h1v3h-1v2h-2v1H4v-1H2v-2H1V9h1V6h1z"/>
+<path fill="#4a8f69" d="M4 2h1v1h2v1h2V3h2V2h1v5h1v3h1v2h-1v1h-2v1H5v-1H3v-1H2v-2h1V7h1z"/>
+<path fill="#91d777" d="M4 3h1v1h2v1h2V4h2V3h1v4h1v3H3V7h1z"/>
+<path fill="#cffa87" d="M5 5h1v1h4V5h1v2h1v3H4V7h1z"/>
+<path fill="#fff3ac" d="M7 10h2v1h1v2H6v-2h1z"/>
+<path fill="#15271d" d="M5 7h2v2H5zm4 0h2v2H9zm-2 2h2v1H7z"/>
+<path fill="#f3f5cb" d="M5 7h1v1H5zm4 0h1v1H9z"/>
+<path fill="#e69f77" d="M4 9h1v1H4zm7 0h1v1h-1z"/>
+<path fill="#83daba" d="M1 4h1v1H1zm13 1h1v1h-1zM0 13h1v1H0zm14 1h1v1h-1z"/>
+</svg></div>
+<div class="case-foot"><span>SPRITE 01 / MOSSBUD</span><code aria-label="Sample colors"><i style="--chip:#4a8f69"></i><i style="--chip:#91d777"></i><i style="--chip:#cffa87"></i><i style="--chip:#fff3ac"></i><i style="--chip:#e69f77"></i></code></div></div>
+<figcaption><span>Drawn one square at a time</span><span>Sample 01</span></figcaption></figure>
+</section>
+<section class="features" id="features" aria-labelledby="features-title"><p class="eyebrow">The toolkit</p><h2 id="features-title">Everything a sprite needs.</h2>
+<div class="feature-grid">
+<article class="feature"><span class="icon" aria-hidden="true">▦</span><h3>Pick your grid</h3><p>Start at 16, 32 or 64 pixels. Toggle grid lines when you want to place every pixel precisely.</p></article>
+<article class="feature"><span class="icon" aria-hidden="true">✦</span><h3>Make it yours</h3><p>Pencil, eraser, fill and eyedropper. Use the palette or choose a custom color. Undo and redo as you go.</p></article>
+<article class="feature"><span class="icon" aria-hidden="true">⇩</span><h3>Export crisp PNGs</h3><p>Keep the transparent background and save your sprite at 1×, 4× or 8× without blurring the edges.</p></article>
+</div></section>
+<section class="closing" aria-labelledby="start"><div><p class="eyebrow">Start a blank canvas</p><h2 id="start">What will you draw?</h2><p>No sign-up in the editor. Your latest canvas is saved on your device.</p></div><div class="buttons"><a class="button primary" href="./editor.html">Open the web editor ↗</a></div></section>
+</main>
+<footer class="wrap"><span>Pixel Forge · Android &amp; web beta</span><a href="#main-title">Back to top ↑</a></footer>
+</body></html>
